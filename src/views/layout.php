@@ -26,11 +26,22 @@ $tabbar = count($nav) > 1;
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161412">
 <meta name="robots" content="noindex, nofollow">
 <title><?= e($title) ?> · Wunschliste</title>
+<?php $description = 'Wunschliste für Familie und Freunde: Wünsche sammeln und Geschenke heimlich absprechen, ohne dass der Beschenkte etwas merkt.'; ?>
+<meta name="description" content="<?= e($description) ?>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wunschliste">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="<?= e($title) ?> · Wunschliste">
+<meta property="og:description" content="<?= e($description) ?>">
+<meta property="og:image" content="<?= e(absolute_url('/assets/og.png')) ?>">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Geschenk-Symbol und der Schriftzug Wunschliste auf dunklem Grund">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="<?= e(asset('favicon.svg')) ?>" type="image/svg+xml">
 <link rel="stylesheet" href="<?= e(asset('app.css')) ?>">
 <script src="<?= e(asset('app.js')) ?>" defer></script>

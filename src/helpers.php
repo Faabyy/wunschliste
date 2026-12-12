@@ -61,6 +61,16 @@ function url(string $path): string
     return base_path() . $path;
 }
 
+/** Volle Adresse mit Schema und Host, z. B. für Open-Graph-Tags. Ohne gültigen Host bleibt der Pfad relativ. */
+function absolute_url(string $path): string
+{
+    $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
+    if (!preg_match('/^[a-z0-9.\-]+(:\d+)?$/i', $host)) {
+        return url($path);
+    }
+    return (is_https() ? 'https://' : 'http://') . $host . url($path);
+}
+
 function redirect(string $path): never
 {
     header('Location: ' . (str_starts_with($path, '/') ? url($path) : $path), true, 303);
