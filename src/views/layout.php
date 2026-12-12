@@ -26,8 +26,9 @@ $tabbar = count($nav) > 1;
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#161412">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3ede8" media="(prefers-color-scheme: light)" data-color="#f3ede8" data-light="#f3ede8" data-dark="#161412">
+<meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)" data-color="#161412" data-light="#f3ede8" data-dark="#161412">
 <meta name="robots" content="noindex, nofollow">
 <title><?= e($title) ?> · Wunschliste</title>
 <?php $description = 'Wunschliste für Familie und Freunde: Wünsche sammeln und Geschenke heimlich absprechen, ohne dass der Beschenkte etwas merkt.'; ?>
@@ -43,6 +44,7 @@ $tabbar = count($nav) > 1;
 <meta property="og:image:alt" content="Geschenk-Symbol und der Schriftzug Wunschliste auf dunklem Grund">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="<?= e(asset('favicon.svg')) ?>" type="image/svg+xml">
+<script src="<?= e(asset('theme.js')) ?>"></script>
 <link rel="stylesheet" href="<?= e(asset('app.css')) ?>">
 <script src="<?= e(asset('app.js')) ?>" defer></script>
 </head>
@@ -51,6 +53,8 @@ $tabbar = count($nav) > 1;
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="brand" href="<?= e(base_path()) ?>/"><?= icon('gift', 'brand-mark') ?><span>Wunschliste</span></a>
+    <?php // Ohne JS bleibt der Knopf versteckt, die Seite folgt dann einfach dem System. ?>
+    <button type="button" class="btn-icon theme-toggle" data-theme-toggle hidden title="Darstellung: Automatisch" aria-label="Darstellung: Automatisch"><?= icon('theme-auto') ?></button>
     <?php if ($user): ?>
       <?php if ($tabbar): ?>
         <nav class="mainnav" aria-label="Hauptmenü">

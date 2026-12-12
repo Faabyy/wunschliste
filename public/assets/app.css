@@ -1,4 +1,5 @@
-/* Wunschliste – eigenes CSS, keine externen Schriften. Handy zuerst. Immer dunkel. */
+/* Wunschliste – eigenes CSS, keine externen Schriften. Handy zuerst.
+   Hell oder dunkel nach System; der Knopf oben (theme.js) setzt data-theme auf <html>. */
 
 :root {
   /* Farben: jede Farbfamilie in einem Farbton, Abstufungen nur über Helligkeit/Sättigung. */
@@ -7,25 +8,32 @@
   --hue-ok: 92;
   --hue-warn: 40;
 
-  --bg: hsl(var(--hue-neutral) 10% 8%);
-  --surface: hsl(var(--hue-neutral) 10% 12%);
-  --surface-2: hsl(var(--hue-neutral) 10% 15%);
-  --ink: hsl(var(--hue-neutral) 30% 91%);
-  --ink-2: hsl(var(--hue-neutral) 16% 80%);
-  --muted: hsl(var(--hue-neutral) 8% 60%);
-  --line: hsl(var(--hue-neutral) 10% 19%);
-  --line-strong: hsl(var(--hue-neutral) 10% 27%);
-  --thumb-bg: hsl(var(--hue-neutral) 18% 90%);
+  /* Hell */
+  --bg: hsl(var(--hue-neutral) 30% 93%);
+  --surface: hsl(var(--hue-neutral) 60% 98%);
+  --surface-2: hsl(var(--hue-neutral) 40% 95%);
+  --ink: hsl(var(--hue-neutral) 20% 13%);
+  --ink-2: hsl(var(--hue-neutral) 12% 27%);
+  --muted: hsl(var(--hue-neutral) 6% 41%);
+  --line: hsl(var(--hue-neutral) 25% 85%);
+  --line-strong: hsl(var(--hue-neutral) 22% 76%);
+  --thumb-bg: hsl(var(--hue-neutral) 60% 99%);
+  --img-brightness: 1;
 
-  --accent: hsl(var(--hue-accent) 70% 69%);
-  --accent-hover: hsl(var(--hue-accent) 76% 76%);
-  --accent-ink: hsl(var(--hue-accent) 40% 9%);
-  --accent-soft: hsl(var(--hue-accent) 27% 18%);
+  --accent: hsl(var(--hue-accent) 61% 41%);
+  --accent-hover: hsl(var(--hue-accent) 64% 34%);
+  --accent-ink: hsl(var(--hue-accent) 100% 98%);
+  --accent-soft: hsl(var(--hue-accent) 50% 91%);
   --danger: var(--accent);
-  --ok: hsl(var(--hue-ok) 32% 66%);
-  --ok-soft: hsl(var(--hue-ok) 18% 16%);
-  --warn: hsl(var(--hue-warn) 62% 60%);
+  --ok: hsl(var(--hue-ok) 32% 32%);
+  --ok-soft: hsl(var(--hue-ok) 30% 89%);
+  --warn: hsl(var(--hue-warn) 62% 40%);
   --focus: var(--ink);
+
+  --shadow-tint: var(--hue-neutral) 50% 15%;
+  --shadow: 0 1px 1px hsl(var(--shadow-tint) / .05), 0 2px 8px hsl(var(--shadow-tint) / .06);
+  --shadow-lift: 0 2px 4px hsl(var(--shadow-tint) / .07), 0 10px 26px hsl(var(--shadow-tint) / .1);
+  color-scheme: light;
 
   /* Avatare: je Person ein eigener Ton, gemeinsame Helligkeit. */
   --avatar-ink: hsl(36 100% 97%);
@@ -37,11 +45,6 @@
   --av-5: hsl(81 30% 32%);
   --av-6: hsl(352 44% 42%);
   --av-7: hsl(25 7% 34%);
-
-  /* Schatten im Ton des Hintergrunds statt Schwarz. */
-  --shadow-tint: var(--hue-neutral) 40% 3%;
-  --shadow: 0 1px 2px hsl(var(--shadow-tint) / .35);
-  --shadow-lift: 0 2px 6px hsl(var(--shadow-tint) / .4), 0 10px 28px hsl(var(--shadow-tint) / .5);
 
   /* Abstände */
   --space-2xs: 2px;
@@ -72,6 +75,55 @@
   --radius-sm: 10px;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --tabbar-h: 64px;
+}
+
+/* Dunkel: nach System (sofern nicht fest auf Hell) oder fest per Knopf. Beide Blöcke gleich halten. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: hsl(var(--hue-neutral) 10% 8%);
+    --surface: hsl(var(--hue-neutral) 10% 12%);
+    --surface-2: hsl(var(--hue-neutral) 10% 15%);
+    --ink: hsl(var(--hue-neutral) 30% 91%);
+    --ink-2: hsl(var(--hue-neutral) 16% 80%);
+    --muted: hsl(var(--hue-neutral) 8% 60%);
+    --line: hsl(var(--hue-neutral) 10% 19%);
+    --line-strong: hsl(var(--hue-neutral) 10% 27%);
+    --thumb-bg: hsl(var(--hue-neutral) 18% 90%);
+    --img-brightness: .94;
+    --accent: hsl(var(--hue-accent) 70% 69%);
+    --accent-hover: hsl(var(--hue-accent) 76% 76%);
+    --accent-ink: hsl(var(--hue-accent) 40% 9%);
+    --accent-soft: hsl(var(--hue-accent) 27% 18%);
+    --ok: hsl(var(--hue-ok) 32% 66%);
+    --ok-soft: hsl(var(--hue-ok) 18% 16%);
+    --warn: hsl(var(--hue-warn) 62% 60%);
+    --shadow-tint: var(--hue-neutral) 40% 3%;
+    --shadow: 0 1px 2px hsl(var(--shadow-tint) / .35);
+    --shadow-lift: 0 2px 6px hsl(var(--shadow-tint) / .4), 0 10px 28px hsl(var(--shadow-tint) / .5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: hsl(var(--hue-neutral) 10% 8%);
+  --surface: hsl(var(--hue-neutral) 10% 12%);
+  --surface-2: hsl(var(--hue-neutral) 10% 15%);
+  --ink: hsl(var(--hue-neutral) 30% 91%);
+  --ink-2: hsl(var(--hue-neutral) 16% 80%);
+  --muted: hsl(var(--hue-neutral) 8% 60%);
+  --line: hsl(var(--hue-neutral) 10% 19%);
+  --line-strong: hsl(var(--hue-neutral) 10% 27%);
+  --thumb-bg: hsl(var(--hue-neutral) 18% 90%);
+  --img-brightness: .94;
+  --accent: hsl(var(--hue-accent) 70% 69%);
+  --accent-hover: hsl(var(--hue-accent) 76% 76%);
+  --accent-ink: hsl(var(--hue-accent) 40% 9%);
+  --accent-soft: hsl(var(--hue-accent) 27% 18%);
+  --ok: hsl(var(--hue-ok) 32% 66%);
+  --ok-soft: hsl(var(--hue-ok) 18% 16%);
+  --warn: hsl(var(--hue-warn) 62% 60%);
+  --shadow-tint: var(--hue-neutral) 40% 3%;
+  --shadow: 0 1px 2px hsl(var(--shadow-tint) / .35);
+  --shadow-lift: 0 2px 6px hsl(var(--shadow-tint) / .4), 0 10px 28px hsl(var(--shadow-tint) / .5);
   color-scheme: dark;
 }
 
@@ -140,7 +192,11 @@ mark {
 
 .mainnav { display: none; }
 
-.account { margin-left: auto; display: flex; align-items: center; gap: var(--space-xs); min-width: 0; }
+/* Darstellungs-Knopf rechts, direkt vor dem Konto (auch ohne Anmeldung sichtbar). */
+.theme-toggle { order: 1; margin-left: auto; }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle[hidden] ~ .account { margin-left: auto; }
+.account { order: 2; display: flex; align-items: center; gap: var(--space-xs); min-width: 0; }
 .account-name { display: inline-flex; align-items: center; gap: var(--space-s); font-weight: 500; color: var(--ink-2); min-width: 0; }
 .account-name > span:last-child { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -615,19 +671,19 @@ input:focus { border-color: var(--accent); }
   width: 76px; height: 76px; border-radius: 12px;
   background: var(--thumb-bg); border: 1px solid transparent;
 }
-.card-thumb img { width: 100%; height: 100%; object-fit: contain; padding: var(--space-xs); filter: brightness(.94); }
+.card-thumb img { width: 100%; height: 100%; object-fit: contain; padding: var(--space-xs); filter: brightness(var(--img-brightness)); }
 .card-thumb.is-empty { background: var(--surface-2); border-color: var(--line); color: var(--line-strong); }
 .card-thumb.is-empty .i { width: 30px; height: 30px; }
 .card-thumb:not(.is-empty) { transition: transform .2s var(--ease); }
 a.card-thumb:not(.is-empty):hover { transform: scale(1.03); }
-.card.is-taken .card-thumb img { filter: brightness(.94) grayscale(.5); }
+.card.is-taken .card-thumb img { filter: brightness(var(--img-brightness)) grayscale(.5); }
 
 .image-picker { display: flex; align-items: center; gap: var(--space-m); flex-wrap: wrap; }
 .image-preview {
   display: grid; place-items: center; overflow: hidden;
   width: 72px; height: 72px; border-radius: 12px; background: var(--thumb-bg); border: 1px solid transparent;
 }
-.image-preview img { width: 100%; height: 100%; object-fit: contain; padding: var(--space-xs); filter: brightness(.94); }
+.image-preview img { width: 100%; height: 100%; object-fit: contain; padding: var(--space-xs); filter: brightness(var(--img-brightness)); }
 .image-preview.is-empty { background: var(--surface-2); border-color: var(--line); color: var(--line-strong); }
 .btn-file { position: relative; overflow: hidden; cursor: pointer; }
 .btn-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
